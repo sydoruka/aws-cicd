@@ -4,7 +4,7 @@ services:
     ports:
       - 8001:8000
     environment:
-      - DB_HOST=rds-postgres.cpc2euucayz2.eu-north-1.rds.amazonaws.com
+      - DB_HOST=my-postgres.cpc2euucayz2.eu-north-1.rds.amazonaws.com
       - DB_PORT=5432
       - DB_NAME=mydb
       - DB_USER=dbadmin
@@ -15,7 +15,7 @@ services:
     ports:
       - 8002:8000
     environment:
-      - REDIS_HOST=master.redis-cluster.l4xtcj.eun1.cache.amazonaws.com
+      - REDIS_HOST=my-redis.l4xtcj.0001.eun1.cache.amazonaws.com
       - REDIS_PORT=6379
       - REDIS_DB=0
       - REDIS_PASSWORD=
