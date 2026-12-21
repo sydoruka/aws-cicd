@@ -15,7 +15,7 @@ services:
     ports:
       - 8002:8000
     environment:
-      - REDIS_HOST=my-redis.l4xtcj.0001.eun1.cache.amazonaws.com
+      - REDIS_HOST=master.backend-redis.l4xtcj.eun1.cache.amazonaws.com
       - REDIS_PORT=6379
       - REDIS_DB=0
       - REDIS_PASSWORD=
