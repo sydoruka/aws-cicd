@@ -17,7 +17,7 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     permissions:
-      id-token: write # required for OIDC
+      id-token: write
       contents: read
     steps:
       - name: Checkout
@@ -25,12 +25,6 @@ jobs:
 
       - name: Build image
         run: docker build -t "$IMAGE" ./frontend
-
-      - name: Show OIDC subject
-        run: |
-          curl -s -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
-            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com" |
-          python3 -c 'import sys,json,base64; p=json.load(sys.stdin)["value"].split(".")[1]; print(json.loads(base64.urlsafe_b64decode(p+"=="))["sub"])'
       
       - name: Configure AWS credentials (OIDC)
         if: github.ref == 'refs/heads/main'
@@ -53,6 +47,8 @@ jobs:
     runs-on: ubuntu-24.04
     permissions: {}
     strategy:
+      max-parallel: 1
+      fail-fast: false
       matrix:
         host:
           - ${{ vars.EC2_HOST_1 }}
