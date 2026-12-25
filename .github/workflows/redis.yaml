@@ -24,7 +24,7 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Build image
-        run: docker build -t "$IMAGE" ./backend-redis
+        run: docker build -t "$IMAGE" ./backend_redis
       
       - name: Configure AWS credentials (OIDC)
         if: github.ref == 'refs/heads/main'
