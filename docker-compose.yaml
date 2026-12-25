@@ -4,7 +4,7 @@ services:
     ports:
       - 8001:8000
     environment:
-      - DB_HOST=backend-rds.cpc2euucayz2.eu-north-1.rds.amazonaws.com:5432
+      - DB_HOST=backend-rds.cpc2euucayz2.eu-north-1.rds.amazonaws.com
       - DB_PORT=5432
       - DB_NAME=mydb
       - DB_USER=dbadmin
