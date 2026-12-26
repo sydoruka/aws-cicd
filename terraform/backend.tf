@@ -9,7 +9,7 @@ terraform {
 
 # Postgres RDS database instance
 resource "aws_db_instance" "postgres" {
-  identifier        = "my-postgres"
+  identifier        = "backend-rds"
   engine            = "postgres"
   instance_class    = "db.t4g.micro"
   allocated_storage = 20
@@ -19,23 +19,20 @@ resource "aws_db_instance" "postgres" {
   password                    = "password"
   skip_final_snapshot = true # without this, terraform destroy fails
   db_subnet_group_name = aws_db_subnet_group.postgres.name
-
-  lifecycle {
-    prevent_destroy = true
-  }
+  vpc_security_group_ids = [aws_security_group.postgres.id]
 }
 
 # Redis ElastiCache cluster
-resource "aws_elasticache_cluster" "redis" {
-  cluster_id      = "my-redis"
-  engine          = "redis"
-  node_type       = "cache.t4g.micro"
-  num_cache_nodes = 1
-  subnet_group_name = aws_elasticache_subnet_group.redis.name
+resource "aws_elasticache_replication_group" "redis" {
+  replication_group_id = "backend-redis"
+  description          = "Redis with TLS"
+  engine               = "redis"
+  node_type            = "cache.t4g.micro"
+  num_cache_clusters   = 1
+  subnet_group_name    = aws_elasticache_subnet_group.redis.name
+  security_group_ids   = [aws_security_group.redis.id]
 
-  lifecycle {
-    prevent_destroy = true
-  }
+  transit_encryption_enabled = true
 }
 
 # Private subnets for RDS and ElastiCache (Redis)

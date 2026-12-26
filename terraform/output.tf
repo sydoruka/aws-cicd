@@ -7,5 +7,12 @@ output "postgres_host" {
 }
 
 output "redis_host" {
-  value = aws_elasticache_cluster.redis.cache_nodes[0].address
+  value = aws_elasticache_replication_group.redis.primary_endpoint_address
+}
+
+output "instance_ips" {
+  value = {
+    primary   = aws_eip.instance_a_eip.public_ip
+    secondary = aws_eip.instance_b_eip.public_ip
+  }
 }
