@@ -3,10 +3,10 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['backend-redis/**']
+    paths: ['backend_redis/**']
   pull_request:
     branches: [main]
-    paths: ['backend-redis/**']
+    paths: ['backend_redis/**']
 
 env:
   AWS_REGION: eu-north-1

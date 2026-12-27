@@ -3,10 +3,10 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['backend-rds/**']
+    paths: ['backend_rds/**']
   pull_request:
     branches: [main]
-    paths: ['backend-rds/**']
+    paths: ['backend_rds/**']
 
 env:
   AWS_REGION: eu-north-1
