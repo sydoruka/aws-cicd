@@ -5,7 +5,9 @@
 *.tfplan
 tfplan
 crash.log
+crash.*.log
 *.tfvars
+*.tfvars.json
 !example.tfvars
 override.tf
 override.tf.json
@@ -13,3 +15,25 @@ override.tf.json
 *_override.tf.json
 .terraformrc
 terraform.rc
+
+# Secrets and keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# Python / Django
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.sqlite3
+staticfiles/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
