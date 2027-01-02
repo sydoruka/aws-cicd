@@ -3,6 +3,8 @@ Settings for backendrds project.
 """
 import os
 from pathlib import Path
+
+from core.db_credentials import get_db_credentials
 from django.middleware.security import SecurityMiddleware
 from django.middleware.common import CommonMiddleware
 
@@ -77,6 +79,8 @@ WSGI_APPLICATION = 'backend_rds.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/3.2/ref/settings/#databases
 
+DB_USER, DB_PASSWORD = get_db_credentials()
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
@@ -85,8 +89,8 @@ DATABASES = {
     'postgre': {
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': os.environ.get('DB_NAME'),
-        'USER': os.environ.get('DB_USER'),
-        'PASSWORD': os.environ.get('DB_PASSWORD'),
+        'USER': DB_USER,
+        'PASSWORD': DB_PASSWORD,
         'HOST': os.environ.get('DB_HOST'),
         'PORT': os.environ.get('DB_PORT'),
     }
