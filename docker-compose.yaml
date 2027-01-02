@@ -4,11 +4,11 @@ services:
     ports:
       - 8001:8000
     environment:
-      - DB_HOST=backend-rds.cpc2euucayz2.eu-north-1.rds.amazonaws.com
+      - DB_HOST=${DB_HOST}
       - DB_PORT=5432
       - DB_NAME=mydb
-      - DB_USER=dbadmin
-      - DB_PASSWORD=password
+      - DB_SECRET_ARN=${DB_SECRET_ARN}
+      - AWS_REGION=eu-north-1
 
   backend-redis:
     image: 951343843019.dkr.ecr.eu-north-1.amazonaws.com/bookstore/backend-redis:latest

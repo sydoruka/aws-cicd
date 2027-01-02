@@ -16,8 +16,10 @@ resource "aws_db_instance" "postgres" {
  
   db_name                     = "mydb"
   username                    = "dbadmin"
-  password                    = "password"
+  manage_master_user_password = true
+
   skip_final_snapshot = true
+  
   db_subnet_group_name = aws_db_subnet_group.postgres.name
   vpc_security_group_ids = [aws_security_group.postgres.id]
 }
@@ -51,29 +53,4 @@ resource "aws_db_subnet_group" "postgres" {
 resource "aws_elasticache_subnet_group" "redis" {
   name       = "redis-private"
   subnet_ids = aws_subnet.private[*].id
-}
-
-# Allow Postgres and Redis only from inside the VPC
-resource "aws_security_group" "postgres" {
-  name   = "postgres"
-  vpc_id = aws_vpc.primary_vpc.id
- 
-  ingress {
-    from_port   = 5432
-    to_port     = 5432
-    protocol    = "tcp"
-    cidr_blocks = [aws_vpc.primary_vpc.cidr_block]
-  }
-}
-
-resource "aws_security_group" "redis" {
-  name   = "redis"
-  vpc_id = aws_vpc.primary_vpc.id
- 
-  ingress {
-    from_port   = 6379
-    to_port     = 6379
-    protocol    = "tcp"
-    cidr_blocks = [aws_vpc.primary_vpc.cidr_block]
-  }
 }

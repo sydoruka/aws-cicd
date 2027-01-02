@@ -16,3 +16,7 @@ output "instance_ips" {
     secondary = aws_eip.instance_b_eip.public_ip
   }
 }
+
+output "db_secret_arn" {
+  value = aws_db_instance.postgres.master_user_secret[0].secret_arn
+}

@@ -50,7 +50,7 @@ resource "aws_security_group" "alb_sg" {
   }
 }
 
-# IAM role for EC2 instances to pull images from ECR
+# IAM role for EC2 instances
 resource "aws_iam_role" "ec2" {
   name = "ec2-ecr-pull"
   assume_role_policy = jsonencode({
@@ -63,6 +63,18 @@ resource "aws_iam_role" "ec2" {
   })
 }
 
+resource "aws_iam_role_policy" "read_db_secret" {
+  role = aws_iam_role.ec2.name
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect   = "Allow"
+      Action   = "secretsmanager:GetSecretValue"
+      Resource = aws_db_instance.postgres.master_user_secret[0].secret_arn
+    }]
+  })
+}
+
 resource "aws_iam_role_policy_attachment" "ecr_pull" {
   role       = aws_iam_role.ec2.name
   policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPullOnly"
@@ -71,4 +83,29 @@ resource "aws_iam_role_policy_attachment" "ecr_pull" {
 resource "aws_iam_instance_profile" "ec2" {
   name = "ec2-ecr-pull"
   role = aws_iam_role.ec2.name
+}
+
+# Allow Postgres and Redis only from inside the VPC
+resource "aws_security_group" "postgres" {
+  name   = "postgres"
+  vpc_id = aws_vpc.primary_vpc.id
+ 
+  ingress {
+    from_port   = 5432
+    to_port     = 5432
+    protocol    = "tcp"
+    cidr_blocks = [aws_vpc.primary_vpc.cidr_block]
+  }
+}
+
+resource "aws_security_group" "redis" {
+  name   = "redis"
+  vpc_id = aws_vpc.primary_vpc.id
+ 
+  ingress {
+    from_port   = 6379
+    to_port     = 6379
+    protocol    = "tcp"
+    cidr_blocks = [aws_vpc.primary_vpc.cidr_block]
+  }
 }
